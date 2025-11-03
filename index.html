@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+   <link rel="stylesheet" href="./style.css">
+    <link rel="manifest" href="./manifest.json" />
+    <title>Task Manager</title>
+</head>
+
+<body class="bg-gradient-to-r from-purple-500 to-pink-500 min-h-screen p-4">
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <div class="max-w-7xl mx-auto">
+        <h1 class="text-3xl md:text-4xl font-bold text-white text-center mb-8">Task Manager</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            
+            <div class="md:col-span-1">
+                <div class="glass p-5 rounded-lg shadow-lg sticky top-4 mb-4">
+                    <i class="fa-solid fa-thumbtack text-2xl text-white mb-2"></i>
+                    <h5 class="mb-4 text-xl font-semibold text-white">Nueva Tarea</h5>
+                    
+                    <label class="block mb-2 text-xs font-medium text-white">Nombre:</label>
+                    <div class="relative mb-3">
+                        <div class="absolute inset-y-0 start-0 flex items-center ps-2.5 pointer-events-none">
+                            <i class="fa-solid fa-note-sticky text-white/80 text-sm"></i>
+                        </div>
+                        <input type="text" id="nombre"
+                            class="bg-white/20 border border-white/30 text-white text-xs rounded-lg focus:ring-pink-300 focus:border-pink-300 block w-full ps-8 p-2 placeholder-white/50 focus:bg-white/30 transition-all"
+                            placeholder="Nombre">
+                    </div>
+
+                    <label class="block mb-2 text-xs font-medium text-white">Fecha:</label>
+                    <div class="relative mb-4">
+                        <div class="absolute inset-y-0 start-0 flex items-center ps-2.5 pointer-events-none">
+                            <i class="fa-solid fa-calendar text-white/80 text-sm"></i>
+                        </div>
+                        <input type="date" id="fecha"
+                            class="bg-white/20 border border-white/30 text-white text-xs rounded-lg focus:ring-pink-300 focus:border-pink-300 block w-full ps-8 p-2 placeholder-white/50 focus:bg-white/30 transition-all">
+                    </div>
+
+                    <button type="button" id="btnAdd" class="w-full text-white bg-pink-500 hover:bg-pink-600 focus:ring-4 focus:outline-none focus:ring-pink-300 font-medium rounded-lg text-sm px-4 py-2 text-center transition-all">
+                        <i class="fa-solid fa-plus me-2"></i>Agregar
+                    </button>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-3">Pendientes</h3>
+                        <div class="tasks-container space-y-2 p-4" id="container-pending">
+                            <p class="text-white/50 text-center py-4 text-xs">No hay tareas</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-3">Completadas</h3>
+                        <div class="tasks-container space-y-2 p-4" id="container-completed">
+                            <p class="text-white/50 text-center py-4 text-xs">No hay tareas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pouchdb@9.0.0/dist/pouchdb.min.js"></script>
+    <script src="./scripts/app.js"></script>
+    <script src="./main.js"></script>
+</body>
+
+</html>
